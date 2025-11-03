@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rock Paper Scissors</title>
+  
+   <style>
+      body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #f4f6fa;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+}
+
+.container {
+    background: #749bff;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 6px 15px 15px rgba(74, 41, 240, 0.1);
+    width: 600px;
+    text-align: center;
+}
+
+h1 {
+    margin-bottom: 20px;
+    color: #333;
+}
+
+.game-area {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+
+
+.player h2 {
+    color: #f5f0f0;
+    margin-bottom: 10px;
+}
+
+.choices {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 10px;
+}
+
+.choice {
+    background: #fbfcfc;
+    border: none;
+    border-radius: 10px;
+    padding: 10px 15px;
+    cursor: pointer;
+    font-size: 14px;
+    transition: 0.3s;
+}
+
+.choice:hover {
+    background: #c3d7f6;
+}
+
+.box {
+    border: 2px solid #a4a1a1;
+    border-radius: 10px;
+    padding: 10px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 500;
+    background-color: #fafafa;
+}
+
+.vs {
+    font-size: 24px;
+    color: #666;
+    margin: 0 20px;
+}
+
+.result-section {
+    margin-top: 10px;
+}
+
+.result-box {
+    margin: 0 auto;
+    width: 150px;
+    border: 2px solid #8f8b8b;
+    border-radius: 10px;
+    padding: 10px;
+    background-color: #fdfdfd;
+    font-weight: bold;
+    color: #222;
+}
+
+.count{
+  
+  margin: 6px;
+  text-decoration: solid;
+  font-weight: bolder;
+  color: rgb(244, 63, 63);
+  
+}
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Let's Play🎭</h1>
+        <div class="game-area">
+            <div class="player">
+                <h2>User</h2>
+                <div class="choices">
+                    <button class="choice" userchoice="✊🏻Rock">✊🏻Rock </button>
+                    <button class="choice" userchoice="🖐🏻paper">🖐🏻Paper</button>
+                    <button class="choice" userchoice="✌🏻scissors">✌🏻Scissors</button>
+                </div>
+                <div class="display">
+                    <p>User Choice:</p>
+                    <div id="userchoice" class="box">-</div>
+                    <div >
+                      <p>Score :<span id="usercount" class="count">0</span></p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="vs">⇄</div>
+
+            <div class="player">
+                <h2>Computer</h2>
+                <div class="choices">
+                    <button disabled class="choice">✊🏻Rock</button>
+                    <button disabled class="choice">🖐🏻Paper</button>
+                    <button disabled class="choice">✌🏻Scissors</button>
+                </div>
+                <div class="display">
+                    <p>Computer Choice:</p>
+                    <div id="computerchoice" class="box">-</div>
+                    <div>
+                      <p >Score :<span id="computercount" class="count">0</span></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="result-section">
+            <p>Result:</p>
+            <div id="result" class="result-box">No one</div>
+        </div>
+    </div>
+
+<script>
+      const userChoiceDisplay = document.getElementById('userchoice');
+      const computerChoiceDisplay = document.getElementById('computerchoice');
+      const resultDisplay = document.getElementById('result');
+      const usercount = document.getElementById('usercount');
+      const computercount = document.getElementById('computercount')
+
+      let userscore = 0;
+      let computerscore = 0;
+
+      const choices = document.querySelectorAll('.choice[userchoice]');
+      const options = ['✊🏻rock', '🖐🏻paper', '✌🏻scissors'];
+
+      choices.forEach(choice => {
+      choice.addEventListener('click', () => {
+        const userChoice = choice.getAttribute('userchoice');
+        const computerChoice = options[Math.floor(Math.random() * 3)];
+        
+        userChoiceDisplay.textContent = userChoice;
+        computerChoiceDisplay.textContent = computerChoice;
+
+        Winner(userChoice, computerChoice);
+    });
+});
+
+function Winner(user, computer) {
+    if (user === computer) {
+        resultDisplay.textContent = "It's a Draw!";
+        resultDisplay.style.color = "gray";
+        return;
+    }
+
+    if (
+        (user === '✊🏻rock' && computer === '✌🏻scissors') ||
+        (user === '🖐🏻paper' && computer === '✊🏻rock') ||
+        (user === '✌🏻scissors' && computer === '🖐🏻paper')
+    ) {
+        resultDisplay.textContent = "🎉 You Won!";
+        resultDisplay.style.color = "green";
+        userscore++ ;
+        
+    } else {
+        resultDisplay.textContent = "💻 Computer Won!";
+        resultDisplay.style.color = "red";
+        computerscore++;
+    }
+    
+    if( userscore > computerscore){
+      usercount.style.color = "green"
+      computercount.style.color = "red"
+    }
+    else{
+      computercount.style.color = "green"
+      usercount.style.color = "red"
+    }
+
+    usercount.textContent = userscore;
+    computercount.textContent = computerscore;
+}
+
+
+</script>
+</body>
+</html>
